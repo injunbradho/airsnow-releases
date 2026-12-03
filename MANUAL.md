@@ -1,9 +1,9 @@
-# AirSnow 사용자 매뉴얼 (v1.1.0)
+# AirSnow 사용자 매뉴얼 (v1.1.1)
 
-> **문서 버전**: v1.1.0 (2026-12-03)  
+> **문서 버전**: v1.1.1 (2026-12-03)  
 > **지원 하드웨어**: Toshiba / Kioxia FlashAir W-04 (W-03 하위 호환)  
 > **지원 운영체제**: macOS (Apple Silicon) · Windows (64비트 x64)  
-> **배포 페이지**: https://github.com/injunbradho/airsnow-releases/releases/tag/v1.1.0
+> **배포 페이지**: https://github.com/injunbradho/airsnow-releases/releases/tag/v1.1.1
 
 ---
 
@@ -21,13 +21,13 @@
 
 ## 1. 설치 방법
 
-먼저 릴리즈 페이지(https://github.com/injunbradho/airsnow-releases/releases/tag/v1.1.0)에서 사용 중인 운영체제에 맞는 파일을 내려받습니다.
+먼저 릴리즈 페이지(https://github.com/injunbradho/airsnow-releases/releases/tag/v1.1.1)에서 사용 중인 운영체제에 맞는 파일을 내려받습니다.
 
 ### 1-1. Windows (64비트)
 | 방식 | 다운로드 파일 | 특징 |
 | :--- | :--- | :--- |
-| **인스톨러 설치 (추천)** | `AirSnow-1.1.0-win-x64-setup.exe` | 시작 메뉴/바탕화면 등록 · **자동 업데이트 지원** |
-| **무설치 포터블** | `AirSnow-1.1.0-win-x64-portable.exe` | 설치 없이 바로 실행 · 실행파일 옆 `AirSnow-Data/`에 설정·이력 저장 (USB 휴대용) |
+| **인스톨러 설치 (추천)** | `AirSnow-1.1.1-win-x64-setup.exe` | 시작 메뉴/바탕화면 등록 · **자동 업데이트 지원** |
+| **무설치 포터블** | `AirSnow-1.1.1-win-x64-portable.exe` | 설치 없이 바로 실행 · 실행파일 옆 `AirSnow-Data/`에 설정·이력 저장 (USB 휴대용) |
 
 1. 내려받은 `.exe` 파일을 실행합니다.
 2. **"Windows의 PC 보호(SmartScreen)"** 파란 경고창이 나타나면:
@@ -37,8 +37,8 @@
 ### 1-2. macOS (Apple Silicon M1/M2/M3/M4)
 | 방식 | 다운로드 파일 | 특징 |
 | :--- | :--- | :--- |
-| **인스톨러 (.dmg)** | `AirSnow-1.1.0-mac-arm64.dmg` | 마운트 후 `AirSnow.app`을 `Applications` 폴더로 드래그 |
-| **포터블 (.zip)** | `AirSnow-1.1.0-arm64-mac.zip` | 압축 해제 후 원하는 폴더에서 바로 실행 |
+| **인스톨러 (.dmg)** | `AirSnow-1.1.1-mac-arm64.dmg` | 마운트 후 `AirSnow.app`을 `Applications` 폴더로 드래그 |
+| **포터블 (.zip)** | `AirSnow-1.1.1-arm64-mac.zip` | 압축 해제 후 원하는 폴더에서 바로 실행 |
 
 1. `AirSnow.app`을 처음 실행할 때 **"확인되지 않은 개발자"** 또는 **"손상되었기 때문에 열 수 없습니다"** 경고가 뜨면:
    - 터미널(`Terminal.app`)을 열고 아래 명령을 실행한 뒤 다시 실행합니다.
@@ -124,13 +124,16 @@
 ## 6. 업데이트 방법
 
 ### Windows 인스톨러(`setup.exe`) 설치 사용자 (자동 업데이트)
-1. 앱 우측 **`Options → Card → 앱 업데이트`** 또는 하단 상태 바의 **`v1.1.0`** 버튼을 클릭해 업데이트를 확인합니다.
+1. 앱 우측 **`Options → Card → 앱 업데이트`** 또는 하단 상태 바의 **`v1.1.1`** 버튼을 클릭해 업데이트를 확인합니다.
 2. 새 버전이 감지되면 **`다운로드`** → 완료 후 **`재시작하여 설치`**를 누르면 기존 설정과 복사 이력을 유지한 채 자동 업데이트됩니다.
 
-### macOS & Windows 포터블 사용자
-1. 앱 내 업데이트 알림 또는 GitHub Releases(https://github.com/injunbradho/airsnow-releases/releases)에서 최신 버전 파일을 내려받습니다.
-2. **macOS**: 새 `.dmg`의 `AirSnow.app`을 `Applications` 폴더에 덮어씁니다 *(설정은 유지됩니다)*.
-3. **Windows 포터블**: 기존 `AirSnow-Data/` 폴더는 그대로 두고 새 `AirSnow-x.y.z-win-x64-portable.exe` 파일만 교체해 실행합니다.
+### macOS 스마트 업데이터 (앱 내 원클릭 DMG 다운로드)
+1. 앱 시작 시 자동으로 새 버전을 확인하며, 하단 상태 바 또는 **`Options → Card → 앱 업데이트`**에서도 수동 확인할 수 있습니다.
+2. 새 버전이 감지되면 **`DMG 다운로드`** 버튼을 눌러 앱 안에서 바로 `~/Downloads`로 내려받습니다(실시간 `%` 표시).
+3. 다운로드가 끝나면 **`DMG 열기 (설치)`**를 클릭하면 격리 속성(`quarantine`) 정리 후 `.dmg`가 자동으로 마운트됩니다. `AirSnow.app`을 `Applications` 폴더에 드래그 → **`대치`**만 하면 기존 설정과 이력을 유지한 채 업데이트가 완료됩니다.
+
+### Windows 포터블 사용자
+1. GitHub Releases(https://github.com/injunbradho/airsnow-releases/releases)에서 최신 `AirSnow-x.y.z-win-x64-portable.exe`를 내려받아 기존 `AirSnow-Data/` 폴더 옆에 파일만 교체해 실행합니다.
 
 ---
 
@@ -144,7 +147,7 @@
      %AppData%\AirSnow
      ```
 2. **포터블 버전 제거**:
-   - `AirSnow-1.1.0-win-x64-portable.exe` 파일과 같은 폴더의 `AirSnow-Data` 폴더를 삭제합니다.
+   - `AirSnow-1.1.1-win-x64-portable.exe` 파일과 같은 폴더의 `AirSnow-Data` 폴더를 삭제합니다.
 
 ### 7-2. macOS
 1. 상단 메뉴바 트레이에 **AirSnow**가 실행 중이라면 트레이 아이콘 → **`AirSnow 종료`**로 완전히 종료합니다.
@@ -173,5 +176,6 @@
 
 ## 버전 변경 이력 (Changelog)
 
+- **v1.1.1 (2026-12-03)**: macOS 스마트 업데이터 추가 — 앱 실행 시 자동 버전 확인, GitHub Releases 직접 조회, 앱 내 실시간 진행률(`%`) DMG 다운로드, 격리 속성 정리 후 원클릭 `DMG 열기` 마운트 지원.
 - **v1.1.0 (2026-12-03)**: SnowyImageCopy 핵심 기능 전면 보강 및 macOS 서명 수정 — 카메라 보호(Read-Only) 파일만 자동 선택 & 자물쇠 배지, 원격 삭제 `DELETE` 확인 잠금 및 보호 파일 삭제 금지, `op=118` UPLOAD 상태 확인, 16바이트 SD CID 정밀 디코딩(제조사/제품/시리얼/제조년월), 0.5초 고속 Auto Check & 요청 타임아웃(5~60초), 커스텀 날짜 폴더 포맷, 최근 N일 동적 필터, 최신순/오래된순 정렬, 확장자 소문자 변환, 클릭 즉시 복사(`Copy on Select`), 복사 완료 알림음, 로컬 `CONFIG` 마스킹 비밀번호 보호, CLI 옵션(`--autocheck`, `--minimize`), macOS ad-hoc 코드 서명 자동 적용(`afterPack`).
 - **v1.0.0 (2026-12-02)**: 최초 정식 릴리즈 — Snowy 스타일 워크플로우, 하이브리드 다중 카드(좌측 레일 + 전체 대시보드 + `↗ 창 분리`), 네트워크 카드 자동 탐색, 테스트 이미지 속도 기반 4칸 신호 평가 및 누적 평균 비교(스파크라인), 라이트박스 뷰어, 전송 로그 패널, 로컬 SD `CONFIG` 편집기, 트레이 상주, 자동 업데이트 지원.
