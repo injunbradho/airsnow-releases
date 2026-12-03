@@ -1,9 +1,9 @@
-# AirSnow 사용자 매뉴얼 (v1.0.0)
+# AirSnow 사용자 매뉴얼 (v1.1.0)
 
-> **문서 버전**: v1.0.0 (2026-12-02)  
+> **문서 버전**: v1.1.0 (2026-12-03)  
 > **지원 하드웨어**: Toshiba / Kioxia FlashAir W-04 (W-03 하위 호환)  
 > **지원 운영체제**: macOS (Apple Silicon) · Windows (64비트 x64)  
-> **배포 페이지**: https://github.com/injunbradho/airsnow-releases/releases/tag/v1.0.0
+> **배포 페이지**: https://github.com/injunbradho/airsnow-releases/releases/tag/v1.1.0
 
 ---
 
@@ -21,13 +21,13 @@
 
 ## 1. 설치 방법
 
-먼저 릴리즈 페이지(https://github.com/injunbradho/airsnow-releases/releases/tag/v1.0.0)에서 사용 중인 운영체제에 맞는 파일을 내려받습니다.
+먼저 릴리즈 페이지(https://github.com/injunbradho/airsnow-releases/releases/tag/v1.1.0)에서 사용 중인 운영체제에 맞는 파일을 내려받습니다.
 
 ### 1-1. Windows (64비트)
 | 방식 | 다운로드 파일 | 특징 |
 | :--- | :--- | :--- |
-| **인스톨러 설치 (추천)** | `AirSnow-1.0.0-win-x64-setup.exe` | 시작 메뉴/바탕화면 등록 · **자동 업데이트 지원** |
-| **무설치 포터블** | `AirSnow-1.0.0-win-x64-portable.exe` | 설치 없이 바로 실행 · 실행파일 옆 `AirSnow-Data/`에 설정·이력 저장 (USB 휴대용) |
+| **인스톨러 설치 (추천)** | `AirSnow-1.1.0-win-x64-setup.exe` | 시작 메뉴/바탕화면 등록 · **자동 업데이트 지원** |
+| **무설치 포터블** | `AirSnow-1.1.0-win-x64-portable.exe` | 설치 없이 바로 실행 · 실행파일 옆 `AirSnow-Data/`에 설정·이력 저장 (USB 휴대용) |
 
 1. 내려받은 `.exe` 파일을 실행합니다.
 2. **"Windows의 PC 보호(SmartScreen)"** 파란 경고창이 나타나면:
@@ -37,8 +37,8 @@
 ### 1-2. macOS (Apple Silicon M1/M2/M3/M4)
 | 방식 | 다운로드 파일 | 특징 |
 | :--- | :--- | :--- |
-| **인스톨러 (.dmg)** | `AirSnow-1.0.0-mac-arm64.dmg` | 마운트 후 `AirSnow.app`을 `Applications` 폴더로 드래그 |
-| **포터블 (.zip)** | `AirSnow-1.0.0-arm64-mac.zip` | 압축 해제 후 원하는 폴더에서 바로 실행 |
+| **인스톨러 (.dmg)** | `AirSnow-1.1.0-mac-arm64.dmg` | 마운트 후 `AirSnow.app`을 `Applications` 폴더로 드래그 |
+| **포터블 (.zip)** | `AirSnow-1.1.0-arm64-mac.zip` | 압축 해제 후 원하는 폴더에서 바로 실행 |
 
 1. `AirSnow.app`을 처음 실행할 때 **"확인되지 않은 개발자"** 또는 **"손상되었기 때문에 열 수 없습니다"** 경고가 뜨면:
    - 터미널(`Terminal.app`)을 열고 아래 명령을 실행한 뒤 다시 실행합니다.
@@ -84,10 +84,14 @@
 - **전체화면 라이트박스**: 썸네일을 **더블클릭**하거나 프리뷰의 **`확대`** 버튼을 누르면 전체화면 뷰어가 열립니다(`←`/`→` 키로 이동, 클릭 확대, `Esc` 닫기).
 
 ### 우측 Options 패널 (4개 탭)
-- **`Path`**: FlashAir URL 연결 테스트, 로컬 저장 폴더 변경, 카드 전용 하위 폴더, 날짜별 하위 폴더 규칙(`YYYY-MM-DD`, `YYYY/MM/DD`, `YYYYMM`), 동일 파일명 정책(`건너뛰기` / `번호 붙이기` / `덮어쓰기`).
-- **`Auto`**: Auto Check 간격, **Copy Once**(카드 CID 기준 재복사 방지 이력), EXIF 촬영시각 동기화, 창 닫을 때 트레이 상주, OS 완료 알림, 복사 후 카드 원본 삭제(기본 Off).
+- **`Path`**: FlashAir URL 연결 테스트, 로컬 저장 폴더 변경, 카드 전용 하위 폴더, 날짜별 하위 폴더 규칙(`YYYY-MM-DD`, `YYYY/MM/DD`, `YYYYMM`, **사용자 지정 커스텀 포맷**), **확장자 소문자 변환(`.JPG`→`.jpg`)**, 동일 파일명 정책(`건너뛰기` / `번호 붙이기` / `덮어쓰기`).
+- **`Auto`**: **0.5초~60초 고속 Auto Check 간격**, **네트워크 요청 타임아웃(5~60초)**, **카메라 보호(Read-Only) 파일만 자동 복사**, **썸네일 클릭 시 즉시 복사(`Copy on Select`)**, **복사 완료 알림음 재생**, **Copy Once**(최대 기억 수 1,000~100,000), EXIF 촬영시각 동기화, 창 닫을 때 트레이 상주, OS 완료 알림, 복사 후 카드 원본 삭제(**`DELETE` 확인 잠금 · 보호 파일 삭제 금지**).
 - **`File`**: JPEG / RAW(`ARW, CR2, CR3, NEF, RAF, DNG` 등) / 동영상(`MP4, MOV, AVI`) 및 사용자 지정 확장자 필터, 썸네일 열 수, 동시 연결 수(W-04 권장: `1~2`).
-- **`Card`**: 신호세기·평균 속도 비교·스파크라인, 펌웨어/SSID/MAC/CID/용량 정보, 원격 `config.cgi` 설정, 앱 업데이트 확인.
+- **`Card`**: 신호세기·평균 속도 비교·스파크라인, **16바이트 SD CID 디코딩(제조사/제품명/시리얼/제조년월)**, **`op=118` UPLOAD 상태**, 펌웨어/SSID/MAC/용량 정보, 원격 `config.cgi` 설정, 앱 업데이트 확인.
+
+### 명령줄(CLI) 실행 옵션
+- `--autocheck` (또는 `/autocheck`): 앱 시작과 동시에 모든 카드 Auto Check 자동 시작
+- `--minimize` (또는 `/minimize`): 최소화 상태로 조용히 시작
 
 ### 내장 시뮬레이터(Mock) 체험
 - 실제 FlashAir W-04 카드가 없어도 기본 등록된 **`Mock #1 · Sony A7C`**와 **`Mock #2 · Ricoh GR III`** 프로필로 모든 전송·다중 카드·신호 측정·`+ 셔터` 시뮬레이션을 바로 테스트할 수 있습니다.
@@ -120,7 +124,7 @@
 ## 6. 업데이트 방법
 
 ### Windows 인스톨러(`setup.exe`) 설치 사용자 (자동 업데이트)
-1. 앱 우측 **`Options → Card → 앱 업데이트`** 또는 하단 상태 바의 **`v1.0.0`** 버튼을 클릭해 업데이트를 확인합니다.
+1. 앱 우측 **`Options → Card → 앱 업데이트`** 또는 하단 상태 바의 **`v1.1.0`** 버튼을 클릭해 업데이트를 확인합니다.
 2. 새 버전이 감지되면 **`다운로드`** → 완료 후 **`재시작하여 설치`**를 누르면 기존 설정과 복사 이력을 유지한 채 자동 업데이트됩니다.
 
 ### macOS & Windows 포터블 사용자
@@ -140,7 +144,7 @@
      %AppData%\AirSnow
      ```
 2. **포터블 버전 제거**:
-   - `AirSnow-1.0.0-win-x64-portable.exe` 파일과 같은 폴더의 `AirSnow-Data` 폴더를 삭제합니다.
+   - `AirSnow-1.1.0-win-x64-portable.exe` 파일과 같은 폴더의 `AirSnow-Data` 폴더를 삭제합니다.
 
 ### 7-2. macOS
 1. 상단 메뉴바 트레이에 **AirSnow**가 실행 중이라면 트레이 아이콘 → **`AirSnow 종료`**로 완전히 종료합니다.
@@ -169,4 +173,5 @@
 
 ## 버전 변경 이력 (Changelog)
 
+- **v1.1.0 (2026-12-03)**: SnowyImageCopy 핵심 기능 전면 보강 및 macOS 서명 수정 — 카메라 보호(Read-Only) 파일만 자동 선택 & 자물쇠 배지, 원격 삭제 `DELETE` 확인 잠금 및 보호 파일 삭제 금지, `op=118` UPLOAD 상태 확인, 16바이트 SD CID 정밀 디코딩(제조사/제품/시리얼/제조년월), 0.5초 고속 Auto Check & 요청 타임아웃(5~60초), 커스텀 날짜 폴더 포맷, 최근 N일 동적 필터, 최신순/오래된순 정렬, 확장자 소문자 변환, 클릭 즉시 복사(`Copy on Select`), 복사 완료 알림음, 로컬 `CONFIG` 마스킹 비밀번호 보호, CLI 옵션(`--autocheck`, `--minimize`), macOS ad-hoc 코드 서명 자동 적용(`afterPack`).
 - **v1.0.0 (2026-12-02)**: 최초 정식 릴리즈 — Snowy 스타일 워크플로우, 하이브리드 다중 카드(좌측 레일 + 전체 대시보드 + `↗ 창 분리`), 네트워크 카드 자동 탐색, 테스트 이미지 속도 기반 4칸 신호 평가 및 누적 평균 비교(스파크라인), 라이트박스 뷰어, 전송 로그 패널, 로컬 SD `CONFIG` 편집기, 트레이 상주, 자동 업데이트 지원.
